@@ -17,3 +17,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/).
 - Ranking de fornecedores no log de execução
 - Barra de progresso durante o processamento
 - Botão para abrir o arquivo gerado diretamente
+
+## [1.1.0] - 2025-05-14
+### Adicionado
+- Aba "Montar Pedido" com cadastro persistente de produtos e fornecedores
+- Coluna "Venda (R$)" no relatório comparativo
+- Coluna "% Lucro" com destaque vermelho/verde por margem
+
+### Corrigido
+- Fornecedor na última coluna da planilha era ignorado no resultado
