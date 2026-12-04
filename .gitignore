@@ -6,7 +6,9 @@ __pycache__/
 *.egg
 *.egg-info/
 dist/
+dist_*/
 build/
+build_*/
 *.spec
 .eggs/
 
@@ -24,7 +26,20 @@ build/
 # Planilhas reais (não subir dados do cliente)
 *.xlsx
 *.xls
+*.csv
 !exemplo/*.xlsx
+
+# Banco local e cópias de segurança
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+comparador_precos_backups/
+
+# Binários de distribuição
+*.exe
+*.dll
 
 # Resultado gerado
 resultado_menor_preco.xlsx

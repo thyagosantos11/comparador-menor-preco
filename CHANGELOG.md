@@ -1,5 +1,16 @@
 # Changelog
 
+## Não lançado
+
+### Alterado
+- Separação da aplicação completa em módulos de banco de dados, comparação, exportação e interface por fluxo.
+- Atualização das instruções de desenvolvimento e empacotamento para o repositório público.
+- Separação das dependências de execução e de build.
+
+### Adicionado
+- Backups automáticos e recuperação do banco local.
+- Grade interna editável, histórico visual de preços e ferramentas de fornecedores.
+
 ## [1.0.0] - 2026-04-23
 
 ### Adicionado

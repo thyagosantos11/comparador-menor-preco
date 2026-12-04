@@ -1,103 +1,78 @@
-# 📊 Comparador de Menor Preço
+# Comparador de Menor Preço
 
-Aplicação desktop para análise automática de cotações de fornecedores, desenvolvida para um mercado local.
+Aplicativo desktop em português para montar pedidos, receber cotações de fornecedores e comparar preços de compra. O projeto usa Python, CustomTkinter e SQLite.
 
-Carrega uma planilha Excel com preços de múltiplos fornecedores e gera automaticamente um relatório formatado destacando o menor preço por produto.
+## Funcionalidades
 
----
+- Catálogo de produtos com busca sem distinção de maiúsculas ou acentos, categorias e preços de venda.
+- Pedido com rascunho salvo localmente e modelos de listas recorrentes.
+- Importação de cotações preenchidas por fornecedores, mantendo histórico de preços.
+- Comparação dos fornecedores participantes, com menor preço, vencedor, margem e economia potencial.
+- Geração de planilhas de cotação e pedidos separados por fornecedor.
+- Histórico visual de preços e resumo/ranking dos fornecedores.
+- Edição de dados na grade interna, configuração da margem mínima e backup/restauração do banco.
+- Preparação de mensagem para WhatsApp. O arquivo Excel precisa ser anexado manualmente na conversa.
 
-## ✨ Funcionalidades
+## Requisitos
 
-- Carrega planilhas `.xlsx` no padrão **RELAÇÃO DE COMPRA**
-- Detecta fornecedores automaticamente pelas colunas
-- Calcula o menor preço por produto
-- Gera relatório Excel formatado com destaque visual (verde) para o menor preço
-- Exibe ranking de fornecedores por número de menores preços
-- Interface desktop intuitiva — sem necessidade de instalar Python
+- Windows 10 ou posterior para a interface desktop.
+- Python 3.10 ou posterior para executar o código-fonte.
+- Inno Setup para compilar o instalador do Windows.
 
----
+## Executar o código-fonte
 
-## 🖥️ Como usar (cliente final)
-
-1. Baixe o executável em [Releases](../../releases)
-2. Clique duas vezes no `Comparador de Precos.exe`
-3. Selecione o arquivo `RELAÇÃO DE COMPRA.xlsx`
-4. Clique em **Gerar Relatório Comparativo**
-5. O arquivo `resultado_menor_preco.xlsx` será salvo na pasta escolhida
-
----
-
-## 🛠️ Desenvolvimento
-
-### Pré-requisitos
-
-- Python 3.10+
-- pip
-
-### Instalação
-
-```bash
-git clone https://github.com/seu-usuario/comparador-menor-preco.git
+```powershell
+git clone https://github.com/thyagosantos11/comparador-menor-preco.git
 cd comparador-menor-preco
-pip install -r requirements.txt
-```
-
-### Rodar em modo desenvolvimento
-
-```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-### Gerar o executável `.exe`
+Se a ativação do ambiente virtual for bloqueada pelo PowerShell:
 
-```bash
-pyinstaller --onefile --windowed --name "Comparador de Precos" app.py
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-O `.exe` será gerado em `dist/`.
+## Gerar o executável e o instalador
 
----
-
-## 📁 Estrutura do projeto
-
-```
-comparador-menor-preco/
-├── app.py                  # Interface desktop (CustomTkinter)
-├── requirements.txt        # Dependências Python
-├── README.md               # Este arquivo
-├── .gitignore              # Arquivos ignorados pelo Git
-└── exemplo/
-    └── RELAÇÃO DE COMPRA (exemplo).xlsx   # Planilha de exemplo
+```powershell
+python -m pip install -r requirements-build.txt
+python -m PyInstaller --clean --noconfirm --onefile --windowed --name ComparadorEditavel app.py
 ```
 
----
+O executável será criado em `dist/ComparadorEditavel.exe`. Para gerar o instalador, abra `ComparadorInstalador.iss` no Inno Setup. Veja [COMO_EMPACOTAR.md](COMO_EMPACOTAR.md) para detalhes de instalação e atualização.
 
-## 📋 Formato esperado da planilha
+## Estrutura do projeto
 
-| Venda | Produto | Quant | Fornecedor A | Fornecedor B | ... | Obs |
-|-------|---------|-------|--------------|--------------|-----|-----|
-| ...   | ...     | ...   | 2.50         | 3.10         | ... | ... |
+```text
+app.py                     Ponto de entrada
+constants.py               Tema e constantes compartilhadas
+core/
+  comparador.py            Leitura e comparação de preços
+  exportador.py            Geração de planilhas Excel
+database/
+  db.py                    SQLite, migrações e backups
+ui/
+  app_window.py            Janela principal e composição das abas
+  aba_pedido.py             Pedido e catálogo
+  aba_comparacao.py        Importação e comparação de cotações
+  aba_planilhas.py         Planilha interna e edição de células
+  aba_historico.py         Histórico de preços
+  aba_fornecedores.py      Cadastro e ranking de fornecedores
+  aba_ferramentas.py       Configurações e backups
+  aba_relatorio.py         Fluxo legado de relatório
+```
 
-- A primeira coluna deve ser **Venda**
-- A segunda coluna deve ser **Produto**
-- A terceira coluna deve ser **Quant**
-- As colunas do meio são os **fornecedores** (detectados automaticamente)
-- A última coluna deve ser **Obs**
+As classes de interface por aba são mixins compostos por `AppWindow`, para compartilhar o estado do pedido e manter cada fluxo em seu próprio módulo.
 
-Valores inválidos aceitos: `f`, `F`, `?` ou célula vazia (tratados como "sem cotação").
+## Dados locais
 
----
+O banco SQLite é salvo no perfil do usuário como `%USERPROFILE%\.comparador_precos.db`, fora da pasta do aplicativo. As cópias automáticas ficam em `%USERPROFILE%\comparador_precos_backups`. O `.gitignore` exclui bancos locais, planilhas comerciais e resultados gerados.
 
-## 🧰 Tecnologias
+## Licença
 
-- [Python 3](https://python.org)
-- [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) — interface desktop
-- [pandas](https://pandas.pydata.org) — leitura e processamento de dados
-- [openpyxl](https://openpyxl.readthedocs.io) — geração do Excel formatado
-- [PyInstaller](https://pyinstaller.org) — empacotamento em `.exe`
-
----
-
-## 📄 Licença
-
-Projeto privado — todos os direitos reservados.
+O repositório é público para consulta. O código permanece todos os direitos reservados; não há uma licença aberta de reutilização definida.
