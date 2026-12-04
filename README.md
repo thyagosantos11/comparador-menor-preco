@@ -101,3 +101,4 @@ Valores inválidos aceitos: `f`, `F`, `?` ou célula vazia (tratados como "sem c
 ## 📄 Licença
 
 Projeto privado — todos os direitos reservados.
+# sistema-gestor-react
